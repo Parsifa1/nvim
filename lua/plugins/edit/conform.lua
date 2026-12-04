@@ -1,3 +1,5 @@
+local is_windows = require("config.custom").is_windows
+
 ---@diagnostic disable: missing-parameter
 return {
   "stevearc/conform.nvim",
@@ -40,10 +42,9 @@ return {
       },
       formatters = {
         clang_format = {
-          command = "clang-format",
-          prepend_args = {
-            "-style=file:" .. vim.uv.os_getenv "XDG_CONFIG_HOME" .. "/.clang-format",
-          },
+          prepend_args = not is_windows()
+              and { "-style=file:" .. vim.uv.os_getenv "XDG_CONFIG_HOME" .. "/.clang-format" }
+            or {},
         },
         prettier = {
           append_args = {
