@@ -3,7 +3,7 @@ local custom = require "config.custom"
 local opts = {
   options = {
     icons_enabled = true,
-    disabled_filetypes = { "snacks_dashboard", "TelescopePrompt", "mason" },
+    disabled_filetypes = { "fzf", "mason", "snacks_dashboard", "snacks_picker_input" },
     always_divide_middle = true,
     globalstatus = true,
     component_separators = { left = "", right = "" },

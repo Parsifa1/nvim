@@ -102,6 +102,10 @@ end
 
 function M.is_windows() return vim.uv.os_uname().sysname == "Windows_NT" end
 
+function M.termbrowser_exist()
+  return not M.is_windows() and vim.fn.executable "terminal-browser" == 1
+end
+
 function M.is_server() return vim.tbl_contains({ "debian" }, vim.fn.hostname()) end
 
 return M

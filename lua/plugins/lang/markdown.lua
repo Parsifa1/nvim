@@ -1,3 +1,5 @@
+local termbrowser_exist = require("utils.function").termbrowser_exist
+
 ---@type LazyPluginSpec
 
 return {
@@ -6,6 +8,13 @@ return {
     dependencies = { "selimacerbas/kitehost.nvim" },
     ft = { "markdown" },
     cmd = "MdKite",
+    opts = function()
+      return {
+        port = 0,
+        instance_mode = "multi",
+        browser = termbrowser_exist() and { "terminal-browser", "open", "--split", "right", "--size", "0.45" } or nil,
+      }
+    end,
   },
   {
     "MeanderingProgrammer/render-markdown.nvim",
