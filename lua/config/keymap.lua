@@ -53,6 +53,8 @@ local keymap = {
     { "zT",               "<C-w>T",                                    mode = mode_n,   desc = "break out into new tab" },
     { "zH",               "<C-w>H",                                    mode = mode_n,   desc = "move window to far left" },
     { "zL",               "<C-w>L",                                    mode = mode_n,   desc = "move window to far right" },
+    { "zK",               "<C-w>K",                                    mode = mode_n,   desc = "move window to far up" },
+    { "zJ",               "<C-w>J",                                    mode = mode_n,   desc = "move window to far down" },
     { "<leader>ss",       ":%s/\\<<C-r><C-w>\\>//g<left><left>",       mode = mode_n,   desc = "global replacement", silent = false },
   -- stylua: ignore end
 }
