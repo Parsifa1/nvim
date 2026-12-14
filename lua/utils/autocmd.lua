@@ -158,6 +158,7 @@ local opts = {
       local function _trigger() vim.api.nvim_exec_autocmds("User", { pattern = "AfterFile" }) end
       local filetype = vim.api.nvim_get_option_value("filetype", { buf = args.buf })
       local buftype = vim.api.nvim_get_option_value("buftype", { buf = args.buf })
+      if filetype == "lazy" then return end
       -- nofile plugin UI buffers never fire read events; a set filetype still counts as an editing context
       if buftype ~= "" and filetype == "" then return end
       if filetype == "snacks_dashboard" then

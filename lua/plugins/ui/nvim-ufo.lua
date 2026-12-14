@@ -28,19 +28,23 @@ local handler = function(virtText, lnum, endLnum, width, truncate)
 end
 
 ---@param bufnr number
----@return Promise
 local function customizeSelector(bufnr)
-  local function handleFallbackException(err, providerName)
-    if type(err) == "string" and err:match "UfoFallbackException" then
-      return require("ufo").getFolds(providerName, bufnr)
-    else
+  local ufo = require "ufo"
+  local function treesitterOrIndent()
+    local ok, folds = pcall(ufo.getFolds, bufnr, "treesitter")
+    return ok and folds or ufo.getFolds(bufnr, "indent")
+  end
+  if
+    vim.tbl_isempty(vim.lsp.get_clients { bufnr = bufnr, method = "textDocument/foldingRange" })
+  then
+    return treesitterOrIndent()
+  end
+  return ufo.getFolds(bufnr, "lsp"):catch(function(err)
+    if type(err) ~= "string" or not err:match "UfoFallbackException" then
       return require("promise").reject(err)
     end
-  end
-  return require("ufo")
-    .getFolds(bufnr, "lsp")
-    :catch(function(err) return handleFallbackException(err, "treesitter") end)
-    :catch(function(err) return handleFallbackException(err, "indent") end)
+    return treesitterOrIndent()
+  end)
 end
 
 return {
@@ -57,7 +61,7 @@ return {
 
     local ftMap = { vim = "indent", javascriptreact = "treesitter", typescriptreact = "treesitter" }
     require("ufo").setup {
-      close_fold_kinds_for_ft = { default = { "imports" } },
+      close_fold_kinds_for_ft = { default = { "imports", "import_list" } },
       fold_virt_text_handler = handler,
       provider_selector = function(_, ft, _) return ftMap[ft] or customizeSelector end,
     }
