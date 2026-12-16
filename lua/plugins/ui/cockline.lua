@@ -76,6 +76,15 @@ local config = function()
       placement = "right",
       components = {
         {
+          text = function(tab)
+            if not tab.is_last then return "" end
+            if vim.v.startreason ~= "remote-ssh" and not vim.env.SSH_CONNECTION then return "" end
+            return "󰒋 " .. (vim.uv.os_gethostname() or "?") .. " "
+          end,
+          fg = "#FCDCDD",
+          bg = "NONE",
+        },
+        {
           text = function(tab) return " " .. tab.number .. " " end,
           fg = function(tab) return tab.is_active and "#FCDCDD" or "#859289" end,
           bg = function(tab) return tab.is_active and "#7FBBB3" or "#859289" end,

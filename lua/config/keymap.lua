@@ -3,6 +3,8 @@ local mode_n, mode_v, mode_i, mode_o, mode_s, mode_t =
 local mode_nv, mode_ni, mode_nit, mode_nvo =
   { "n", "v" }, { "n", "i" }, { "n", "i", "v" }, { "n", "v", "o" }
 
+local ctrl_l_default = vim.fn.maparg("<C-L>", "n", false, true).rhs
+
 local keymap = {
     -- stylua: ignore start
     { "<A-l>",            "<Right>",                                   mode = mode_i }, -- insert模式下的方向键
@@ -34,8 +36,9 @@ local keymap = {
     { "<C-j>",            "<C-w>j",                                    mode = mode_nit },
     { "<C-k>",            "<C-w>k",                                    mode = mode_nit },
     { "<C-l>",            "<C-w>l",                                    mode = mode_nit },
+    { "gq",               ctrl_l_default,                              mode = mode_n, desc = "clear multicursor" },
     { "<A-q>",            "<cmd>qa<CR>",                               mode = mode_nit }, -- 窗口关闭
-    { "<A-Q>",            "<cmd>qa!<CR>",                               mode = mode_nit }, -- vim关闭
+    { "<A-Q>",            "<cmd>qa!<CR>",                              mode = mode_nit }, -- vim关闭
     { "<leader><Up>",     "<cmd>res +5<CR>",                           mode = mode_n,   hidden = true }, -- 窗口操作
     { "<leader><Down>",   "<cmd>res -5<CR>",                           mode = mode_n,   hidden = true },
     { "<leader><Left>",   "<cmd>vertical resize -5<CR>",               mode = mode_n,   hidden = true },
