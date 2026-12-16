@@ -88,11 +88,10 @@ return {
     opts = {},
   },
   {
-    "kosayoda/nvim-lightbulb",
+    "parsifa1/lightbulb",
+    dev = true,
     event = "LspAttach",
-    opts = {
-      autocmd = { enabled = true },
-    },
+    config = function() require "lightbulb" end,
   },
   {
     "jmbuhr/otter.nvim",
