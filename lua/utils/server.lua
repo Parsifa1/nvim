@@ -33,7 +33,7 @@ function M.init()
   require("mason-lspconfig").setup {
     ensure_installed = {},
     automatic_enable = {
-      exclude = { "rust_analyzer", "dprint" },
+      exclude = { "rust_analyzer", "dprint", "stylua" },
     },
   }
 end

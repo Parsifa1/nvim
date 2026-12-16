@@ -24,7 +24,7 @@ local opts = {
   highlight_yank = {
     event = "TextYankPost",
     desc = "Highlight when yanking (copying) text",
-    callback = function() vim.hl.on_yank() end,
+    callback = function() vim.hl.hl_op() end,
   },
   q_close_windows = {
     event = "BufWinEnter",

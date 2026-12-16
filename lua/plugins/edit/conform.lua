@@ -56,7 +56,5 @@ return {
         },
       },
     }
-    vim.o.formatexpr = "v:lua.require'conform'.formatexpr()"
-    vim.o.formatprg = "v:lua.require'conform'.formatprg()"
   end,
 }
