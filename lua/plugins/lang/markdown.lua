@@ -1,7 +1,49 @@
 local termbrowser_exist = require("utils.function").termbrowser_exist
 
----@type LazyPluginSpec
+local link_query =
+  vim.treesitter.query.parse("markdown_inline", "(inline_link) @link (image) @link")
 
+local function parse_inline(ctx)
+  local marks = require("render-markdown.handler.markdown_inline").parse(ctx)
+  local highlights = vim.treesitter.query.get("markdown_inline", "highlights")
+  if highlights and #highlights.info.patterns >= 9 and #highlights.captures == 12 then
+    highlights.query:disable_pattern(9)
+    highlights.query:disable_pattern(13)
+  end
+
+  local icons = {}
+  for _, mark in ipairs(marks) do
+    if mark.conceal == "link" and mark.opts.virt_text_pos == "inline" then
+      icons[mark.start_row .. ":" .. mark.start_col] = mark
+    end
+  end
+  for _, ts_node in link_query:iter_captures(ctx.root, ctx.buf) do
+    local node = require("render-markdown.lib.node").new(ctx.buf, ts_node)
+    local label = node:child(node.type == "image" and "image_description" or "link_text")
+    local mark = icons[node.start_row .. ":" .. node.start_col]
+    if
+      mark
+      and label
+      and label.start_row == label.end_row
+      and not node:descendant "shortcut_link"
+      and not ts_node:has_error()
+    then
+      -- Overlay the opening delimiter instead of inserting before concealed text.
+      mark.opts.virt_text[1][1] = mark.opts.virt_text[1][1] .. label.text
+      mark.opts.virt_text_pos = "overlay"
+      marks[#marks + 1] = {
+        conceal = mark.conceal,
+        modes = mark.modes,
+        start_row = node.start_row,
+        start_col = label.end_col,
+        opts = { end_col = node.end_col, conceal = "" },
+      }
+    end
+  end
+  return marks
+end
+
+---@type LazyPluginSpec
 return {
   {
     "selimacerbas/mdkite.nvim",
@@ -12,7 +54,9 @@ return {
       return {
         port = 0,
         instance_mode = "multi",
-        browser = termbrowser_exist() and { "terminal-browser", "open", "--split", "right", "--size", "0.45" } or nil,
+        browser = termbrowser_exist()
+            and { "terminal-browser", "open", "--split", "right", "--size", "0.45" }
+          or nil,
       }
     end,
   },
@@ -23,6 +67,11 @@ return {
     opts = {
       file_types = { "markdown", "codecompanion", "markdown.mdx" },
       patterns = { markdown = { disable = false } },
+      custom_handlers = {
+        markdown_inline = {
+          parse = parse_inline,
+        },
+      },
       overrides = {
         buftype = { nofile = { enabled = false } },
         filetype = { codecompanion = { enabled = true } },
