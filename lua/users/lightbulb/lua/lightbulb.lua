@@ -39,12 +39,13 @@ local function update()
   end
 
   local row = vim.api.nvim_win_get_cursor(win)[1] - 1
+  ---@type lsp.CodeActionParams
   local params = vim.lsp.util.make_range_params(win, "utf-8")
   params.context = {
     diagnostics = vim.lsp.diagnostic.from(vim.diagnostic.get(buf, { lnum = row })),
   }
 
-  task = async.run(function()
+  task = async.run("lightbulb", function()
     local tasks = {}
     for _, client in ipairs(clients) do
       tasks[#tasks + 1] = async.run(function() return request(client, params, buf) end)

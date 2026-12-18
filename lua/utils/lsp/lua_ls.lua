@@ -1,4 +1,3 @@
----@class vim.lsp.Config
 return {
   settings = {
     Lua = {
@@ -6,9 +5,6 @@ return {
         enable = true,
         arrIndex = "Enable",
         setType = true,
-      },
-      workspace = {
-        library = { vim.env.VIMRUNTIME },
       },
       diagnostics = {
         disable = {
