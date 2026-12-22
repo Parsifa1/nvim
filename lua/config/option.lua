@@ -73,6 +73,7 @@ vim.filetype.add { extension = { mdx = "markdown.mdx", kk = "koka" } }
 -- add queries path
 vim.opt.runtimepath:append(vim.fn.stdpath "config" .. "/lua/utils")
 vim.opt.updatetime = 200
+vim.opt.exrc = true
 
 -- close node && perl
 vim.g["loaded_node_provider"] = 0
