@@ -26,7 +26,6 @@ return {
       patterns = { markdown = { disable = false } },
       overrides = {
         buftype = { nofile = { enabled = false } },
-        filetype = { codecompanion = { enabled = true } },
       },
     },
   },
