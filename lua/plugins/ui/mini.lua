@@ -174,6 +174,7 @@ return {
         ["age"] = { glyph = "󰦝", hl = "MiniIconsCyan" },
         ["mdx"] = { glyph = "󰍔", hl = "MiniIconsGrey" },
         ["ico"] = { glyph = "󰈟", hl = "MiniIconsYellow" },
+        ["hlsl"] = { glyph = "󰆧", hl = "MiniIconsCyan" },
       },
       filetype = {
         ["moonbit"] = { glyph = "󱩡", hl = "MiniIconsPurple" },
